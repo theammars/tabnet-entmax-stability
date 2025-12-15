@@ -1,3 +1,4 @@
+from matplotlib import scale
 import torch
 from torch.nn import Linear, BatchNorm1d, ReLU
 import numpy as np
@@ -668,6 +669,10 @@ class AttentiveTransformer(torch.nn.Module):
         x = self.fc(processed_feat)
         x = self.bn(x)
         x = torch.mul(x, priors)
+
+        scale = torch.sqrt(torch.tensor(x.shape[-1], device=x.device, dtype=x.dtype)) 
+        x = x / scale
+        
         x = self.selector(x)
         return x
 
